@@ -24,11 +24,97 @@ body {
     font-family: Arial, Helvetica, sans-serif;
 }
 
+.sidebar {
+    position: fixed;
+    z-index: 20;
+    top: 0;
+    left: 0;
+    width: 240px;
+    height: 100vh;
+    overflow-x: hidden;
+    background: #181818;
+    border-right: 1px solid #303030;
+    transition: width 0.25s ease;
+}
+
+.sidebar.collapsed {
+    width: 72px;
+}
+
+.menu-toggle {
+    display: flex;
+    width: 48px;
+    height: 48px;
+    margin: 12px;
+    padding: 13px 10px;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 28px;
+    height: 3px;
+    background: var(--yellow);
+    border-radius: 2px;
+}
+
+.sidebar-nav {
+    display: flex;
+    margin-top: 8px;
+    flex-direction: column;
+}
+
+.nav-link {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    align-items: center;
+    min-height: 52px;
+    padding: 0 12px;
+    color: #c8c8c8;
+    text-decoration: none;
+    border-left: 3px solid transparent;
+    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+    color: var(--white);
+    background: #242424;
+    border-left-color: var(--yellow);
+    outline: none;
+}
+
+.nav-number {
+    color: var(--yellow);
+    font-size: 0.78rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.nav-label {
+    white-space: nowrap;
+    font-size: 0.88rem;
+}
+
+.sidebar.collapsed .nav-label {
+    opacity: 0;
+}
+
 .notebook {
     width: 100%;
     min-height: 100vh;
     overflow: hidden;
     background: var(--black);
+    padding-left: 240px;
+    transition: padding-left 0.25s ease;
+}
+
+.sidebar.collapsed + .notebook {
+    padding-left: 72px;
 }
 
 .page-header {
@@ -61,6 +147,13 @@ h1 {
     color: #c8c8c8;
     font-size: 1rem;
     line-height: 1.5;
+}
+
+.team-line {
+    margin: 6px 0 0;
+    color: #aeb8d6;
+    font-size: 0.78rem;
+    line-height: 1.35;
 }
 
 .chapters {
@@ -143,6 +236,21 @@ h1 {
 @media (max-width: 520px) {
     body {
         padding: 0;
+    }
+
+    .sidebar {
+        width: 240px;
+        box-shadow: 8px 0 24px rgb(0 0 0 / 35%);
+    }
+
+    .sidebar.collapsed {
+        width: 72px;
+        box-shadow: none;
+    }
+
+    .notebook,
+    .sidebar.collapsed + .notebook {
+        padding-left: 72px;
     }
 
     .page-header {
