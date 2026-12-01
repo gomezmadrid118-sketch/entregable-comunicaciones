@@ -226,6 +226,25 @@ h1 {
     background: #191919;
 }
 
+.communication-workshop-content,
+.communication-text-content {
+    grid-template-columns: 1fr;
+}
+
+.communication-workshop-images {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.communication-workshop-images .communication-image img {
+    height: auto;
+    min-height: 0;
+    max-height: 390px;
+    aspect-ratio: auto;
+    object-fit: contain;
+}
+
 .communication-content + .communication-content {
     margin-top: 16px;
 }
@@ -416,6 +435,15 @@ h1 {
         min-height: 0;
         max-height: 320px;
         aspect-ratio: 16 / 9;
+    }
+
+    .communication-workshop-images {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .communication-workshop-images .communication-image img {
+        max-height: 320px;
     }
 }
 
